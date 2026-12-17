@@ -17,13 +17,13 @@ npm install aws aws-sdk
 
 cat <<'SCRIPT' > /usr/local/bin/start-admissions.sh
 #!/bin/bash -e
-SECRET=$(aws secretsmanager get-secret-value --secret-id Mydbsecret --region ${aws_region} --query SecretString --output text)
+SECRET=$(aws secretsmanager get-secret-value --secret-id Mydbsecret --region us-east-1 --query SecretString --output text)
 export APP_DB_HOST=$(echo "$SECRET" | jq -r .host)
 export APP_DB_USER=$(echo "$SECRET" | jq -r .user)
 export APP_DB_PASSWORD=$(echo "$SECRET" | jq -r .password)
 export APP_DB_NAME=$(echo "$SECRET" | jq -r .db)
-export APP_PORT=${app_port}
-export AWS_REGION=${aws_region}
+export APP_PORT=80
+export AWS_REGION=us-east-1
 cd /home/ubuntu/resources/codebase_partner
 exec /usr/bin/npm start
 SCRIPT

@@ -36,3 +36,12 @@ output "p2_app_url" {
   description = "URL de l'application Phase 2"
   value       = "http://${aws_instance.ubuntu_p2.public_ip}:${var.app_port}/students"
 }
+output "p3_alb_dns_name" {
+  description = "DNS public de l'Application Load Balancer"
+  value       = aws_lb.admissions_alb.dns_name
+}
+
+output "p3_app_url" {
+  description = "URL d'accès à l'application via l'ALB"
+  value       = "http://${aws_lb.admissions_alb.dns_name}/students"
+}

@@ -77,6 +77,22 @@ variable "db_username" {
 
 variable "db_password" {
   description = "Mot de passe maître RDS"
-  type        = string
-  sensitive   = true
+}
+
+variable "asg_min_size" {
+  description = "Nombre minimum d'instances dans l'Auto Scaling Group"
+  type        = number
+  default     = 1
+}
+
+variable "asg_desired_capacity" {
+  description = "Nombre souhaité d'instances dans l'Auto Scaling Group"
+  type        = number
+  default     = 2
+}
+
+variable "asg_max_size" {
+  description = "Nombre maximum d'instances dans l'Auto Scaling Group"
+  type        = number
+  default     = 4
 }
