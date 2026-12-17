@@ -39,3 +39,44 @@ variable "app_port" {
   type        = number
   default     = 80
 }
+variable "private_subnet_a_cidr" {
+  description = "Bloc CIDR du premier sous-réseau privé RDS"
+  type        = string
+  default     = "10.10.2.0/24"
+}
+
+variable "private_subnet_b_cidr" {
+  description = "Bloc CIDR du second sous-réseau privé RDS"
+  type        = string
+  default     = "10.10.3.0/24"
+}
+
+variable "db_instance_class" {
+  description = "Classe d'instance RDS MySQL"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_allocated_storage" {
+  description = "Taille disque RDS en Go"
+  type        = number
+  default     = 20
+}
+
+variable "db_name" {
+  description = "Nom de la base de données MySQL"
+  type        = string
+  default     = "STUDENTS"
+}
+
+variable "db_username" {
+  description = "Utilisateur maître RDS"
+  type        = string
+  default     = "admin"
+}
+
+variable "db_password" {
+  description = "Mot de passe maître RDS"
+  type        = string
+  sensitive   = true
+}

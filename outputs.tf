@@ -22,3 +22,17 @@ output "app_url" {
   description = "URL d'accès à l'application web"
   value       = "http://${aws_instance.ubuntu_poc.public_ip}:${var.app_port}"
 }
+output "rds_endpoint" {
+  description = "Endpoint de la base RDS MySQL"
+  value       = aws_db_instance.students_db.address
+}
+
+output "p2_public_ip" {
+  description = "Adresse IP publique de la VM Phase 2"
+  value       = aws_instance.ubuntu_p2.public_ip
+}
+
+output "p2_app_url" {
+  description = "URL de l'application Phase 2"
+  value       = "http://${aws_instance.ubuntu_p2.public_ip}:${var.app_port}/students"
+}
